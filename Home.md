@@ -1,4 +1,4 @@
-# runit wiki home page
+# runit home page
 
 So, what _**is**_ runit?
 

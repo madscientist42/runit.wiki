@@ -23,3 +23,6 @@ runit performs the system's booting, running and shutting down in three stages:
 The program runit-init is intended to replace /sbin/init. The command init 0 tells runit to halt the system, and init 6 to reboot. Runlevels are handled through the runsvdir and runsvchdir programs. Service dependencies are resolved automatically.
 
 runit is optimized for reliability and small size. The amount of code in process number 1 should be **_minimal_**.  This is for security and robustness reasons as this is the base process for the whole of the operating system.  It should not have anything other than the base level dispatching of other processes.  Additional features or functionality past this create additional attack surfaces for exploitation on your Operating System.
+
+---
+

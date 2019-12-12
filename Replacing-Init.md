@@ -151,21 +151,25 @@ Before replacing the init binary, make sure that you are able to boot your syste
 
 Make a backup copy of the current /sbin/init program and replace it with /sbin/runit-init:
 
- # cp -p /sbin/init /sbin/init.bsd
- # install /sbin/runit-init /sbin/init
+> \# cp -p /sbin/init /sbin/init.bsd
+> \# install /sbin/runit-init /sbin/init
+
 Boot your system with runit for the first time:
- # reboot
+
+> \# reboot
+
 Watch the console output while runit boots up the system. Switch to the virtual console 5 (CTRL-ALT-F5) when stage 2 is reached, a getty should run there, you are able to login.
+
 Use init 6 to reboot and init 0 to halt a system that runs runit. This will cause runit to enter stage 3 which runs /sbin/reboot or /sbin/halt as last command.
 
 ## Step 5: Service migration
 
 The goal is to migrate all services from /etc/rc.* scheme to the runit service supervision design; take a look at these run scripts for popular services. The migration can be done smoothly. By default runit runs the /etc/rc scripts in stage 1 as a one time task, so the services are started automatically:
- #!/bin/sh
- # system one time tasks
 
- /bin/sh /etc/rc autoboot
+> \#!/bin/sh
+> \# system one time tasks
+>  /bin/sh /etc/rc autoboot
+>  touch /etc/runit/stopit
+>  chmod 0 /etc/runit/stopit
 
- touch /etc/runit/stopit
- chmod 0 /etc/runit/stopit
 To migrate a service, create a service directory, disable the service if it is running, disable the service in /etc/rc.conf or remove the service startup from the /etc/rc.* scripts and tell runsvdir about the new service.

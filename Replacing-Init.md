@@ -6,14 +6,14 @@ If you have installed the precompiled Debian package, start at step 3.
 
 runit looks for the three stages implementing the system's booting, running and shutdown in /etc/runit/1, /etc/runit/2 and /etc/runit/3, create the files now:
 
->  \# mkdir -p /etc/runit
->  \# cp -p /package/admin/runit/etc/debian/[123] /etc/runit/
-
+>  \# mkdir -p /etc/runit  
+>  \# cp -p /package/admin/runit/etc/debian/[123] /etc/runit/  
+ 
 Create also a getty service directory:
 
->  \# mkdir -p /etc/sv/getty-5
->  \# cp -p /package/admin/runit/etc/debian/getty-tty5/run /etc/sv/getty-5/
->  \# cp -p /package/admin/runit/etc/debian/getty-tty5/finish /etc/sv/getty-5/
+>  \# mkdir -p /etc/sv/getty-5  
+>  \# cp -p /package/admin/runit/etc/debian/getty-tty5/run /etc/sv/getty-5/  
+>  \# cp -p /package/admin/runit/etc/debian/getty-tty5/finish /etc/sv/getty-5/  
 
 If you want runit to handle the ctrl-alt-del keyboard request, do:
 

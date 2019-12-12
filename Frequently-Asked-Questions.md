@@ -61,7 +61,7 @@ Answer: Use the sv program. E.g., to send the dhcp service the HUP signal, do:
 
 > \# sv hup dhcp
 
-# How can I query the status of a service
+## How can I query the status of a service
 
 I want to now the status of a service, whether it is up and available, or down as requested, or so. How can I find out this information?
 

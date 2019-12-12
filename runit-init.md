@@ -19,3 +19,6 @@ Tells runit running as PID 1 to shutdown and reboot the system. To signal runit(
 ## Exit Codes
 
 runit-init returns 111 on error, 0 in all other cases.
+
+## See Also
+[runit(8)](https://github.com/madscientist42/wiki/runit), [runsvdir(8)](https://github.com/madscientist42/wiki/runsvdir), [runsvchdir(8)](https://github.com/madscientist42/wiki/runsvdir), [sv(8)](https://github.com/madscientist42/wiki/sv), [runsv(8)](https://github.com/madscientist42/wiki/runsv), [chpst(8)](https://github.com/madscientist42/wiki/chpst), [utmpset(8)](https://github.com/madscientist42/wiki/utmpset), [svlogd(8)](https://github.com/madscientist42/wiki/svlogd)

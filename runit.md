@@ -1,6 +1,6 @@
 ## Description
 
-runit should be run under normal usage as Unix PID 1. It performs the system’s booting, running, and shutdown in three stages:
+runit needs to be ran as Unix PID 1. It performs the system’s booting, running, and shutdown in three stages:
 
 1. runit runs /etc/runit/1 and waits for it to terminate. The system’s one time tasks are done here. /etc/runit/1 has full control of /dev/console to be able to start an emergency shell if the one time initialization tasks fail. If /etc/runit/1 crashes, or exits 100, runit will skip stage 2 and enter stage 3.  
 1. runit runs /etc/runit/2, which should not return until system shutdown; if it crashes, or exits 111, it will be restarted. Normally /etc/runit/2 starts runsvdir(8). runit is able to handle the ctrl-alt-del keyboard request in stage 2, see below.  

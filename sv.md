@@ -39,7 +39,7 @@ NOTE: sv only looks at the first character of these commands, so you can truncat
 
 ### Commands compatible to LSB init script actions
  
-status
+status  
 Same as status.
 
 start  

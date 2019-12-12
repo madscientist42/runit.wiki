@@ -7,7 +7,7 @@
   * [How do I tell runit about a new service?](#how-do-i-tell-runit-about-a-new-service-)
   * [How do I start, stop, or restart a service?](#how-do-i-start--stop--or-restart-a-service-)
   * [How can I send signals to a service daemon?](#how-can-i-send-signals-to-a-service-daemon-)
-- [How can I query the status of a service](#how-can-i-query-the-status-of-a-service)
+  * [How can I query the status of a service](#how-can-i-query-the-status-of-a-service)
   * [How do I remove a service?](#how-do-i-remove-a-service-)
   * [How do I make a service depend on another service](#how-do-i-make-a-service-depend-on-another-service)
   * [What about runlevels?](#what-about-runlevels-)

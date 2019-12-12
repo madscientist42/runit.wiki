@@ -16,7 +16,8 @@ Setting up runit:
 [Replacing Init](https://github.com/madscientist42/runit/wiki/Replacing-Init)  
 [Running WITH Init](https://github.com/madscientist42/runit/wiki/Running-With-Init)  
 [Runlevels](https://github.com/madscientist42/runit/wiki/Runlevels)  
-[Service Dependencies](https://github.com/madscientist42/runit/wiki/Service-Dependencies)
+[Service Dependencies](https://github.com/madscientist42/runit/wiki/Service-Dependencies)  
+[Execution Modifiers](https://github.com/madscientist42/runit/wiki/Execution-Modifiers)  
 
 Using runit commands:
 

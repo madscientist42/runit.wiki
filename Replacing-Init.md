@@ -4,12 +4,12 @@ Follow these steps to migrate from sysvinit to runit on Debian GNU/Linux (woody)
 
 If you have installed the precompiled Debian package, start at step 3.
 
-Step 1: The three stages
+## Step 1: The three stages
 
 runit looks for the three stages implementing the system's booting, running and shutdown in /etc/runit/1, /etc/runit/2 and /etc/runit/3, create the files now:
 
- # mkdir -p /etc/runit
- # cp -p /package/admin/runit/etc/debian/[123] /etc/runit/
+ \# mkdir -p /etc/runit
+ \# cp -p /package/admin/runit/etc/debian/[123] /etc/runit/
 
 Create also a getty service directory:
 

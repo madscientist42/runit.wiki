@@ -1,4 +1,5 @@
-[What is this runit "init scheme" about? Why is it that different from sysvinit and other init schemes?](#What-is-this-runit-"init-scheme"-about?-Why-is-it-that-different-from-sysvinit-and-other-init-schemes?)
+[What is this runit "init scheme" about? Why is it that different from sysvinit and other init schemes?](#what-is-this-runit-"init-scheme"-about?-Why-is-it-that-different-from-sysvinit-and-other-init-schemes?)
+[## Does runit work on a read-only filesystem?](#Does-runit-work-on-a-read-only-filesystem?)
 
 ## What is this runit "init scheme" about? Why is it that different from sysvinit and other init schemes?
 

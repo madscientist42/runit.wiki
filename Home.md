@@ -20,6 +20,6 @@ runit performs the system's booting, running and shutting down in three stages:
 
 * Stage 3: If runit is told to halt or reboot the system, or Stage 2 returns without errors, it terminates Stage 2 if it is running, and runs /etc/runit/3. The systems tasks to shutdown and halt or reboot are done here. 
 
-The program runit-init is intended to replace /sbin/init. The command init 0 tells runit to halt the system, and init 6 to reboot. Runlevels are handled through the runsvdir and runsvchdir programs. Service dependencies are resolved automatically.
+The program runit-init is intended to replace /sbin/init. The command init 0 tells runit to halt the system, and init 6 to reboot. Runlevels are handled through the runsvdir and runsvchdir programs. Service dependencies are generally resolved automatically, but can rely on the "sv" tool to check whether a crucial service or set thereof have started to run before trying to start the service in question.
 
 runit is optimized for reliability and small size.  Process number 1 and related initial processes should be kept simple because it's easier to audit the code for proper function.  Easier to audit makes it harder to have exploitable attack surfaces on the program that's at the root of all other system functionality, literally operating at a permission level "above" what we call "root" on a POSIX system. 

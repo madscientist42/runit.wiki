@@ -1,6 +1,6 @@
 ## Name
 
-runit
+runit - A PID 1 init daemon
 
 ## Synopsis
 

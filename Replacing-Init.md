@@ -59,12 +59,12 @@ If you are not using lilo as boot loader, refer to the documentation of your boo
 
 The goal is to migrate all services from sysvinit scheme to the runit service supervision design; take a look at these run scripts for popular services. The migration can be done smoothly. For those services that are not migrated to use run scripts yet, add the corresponding init-script startup to /etc/runit/1, e.g.:
 
->  \#!/bin/sh
->  \# one time tasks 
->  /etc/init.d/kerneld start
->  /etc/init.d/rmnologin
->  touch /etc/runit/stopit
->  chmod 0 /etc/runit/stopit
+>  \#!/bin/sh  
+>  \# one time tasks   
+>  /etc/init.d/kerneld start  
+>  /etc/init.d/rmnologin  
+>  touch /etc/runit/stopit  
+>  chmod 0 /etc/runit/stopit  
 
 It is possible to just add /etc/init.d/rc 2 for having all services from the former runlevel 2 started as one time tasks, but keep the goal above in mind, supervising services has great advantages.
 

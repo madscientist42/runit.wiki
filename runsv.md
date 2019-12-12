@@ -76,7 +76,7 @@ or
 
 > \# printf t >/service/socklog-unix/supervise/control
 
-printf(1) usually blocks if no runsv process is running in the service directory.
+_**NOTE**_: printf(1) usually blocks if no runsv process is running in the service directory.
 
 ## Customize Control
 

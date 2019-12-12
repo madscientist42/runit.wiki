@@ -30,5 +30,5 @@ if runit receives an INT signal, a ctrl-alt-del keyboard request is triggered.
 
 ## Authors
 
-Gerrit Pape <pape@smarden.org>
+Gerrit Pape <pape@smarden.org>  
 Frank Earl <linusti@gmail.com>

@@ -24,9 +24,11 @@ runsvchdir prints an error message and exits 111 on error. runsvchdir exits 0 on
 /etc/runit/runsvdir/current  
 /etc/runit/runsvdir/current.new  
 
+## See Also
 
+[runit(8)](https://github.com/madscientist42/runit/wiki/runit), [runit-init(8)](https://github.com/madscientist42/runit/wiki/runit-init), [runsvchdir(8)](https://github.com/madscientist42/runit/wiki/runsvchdir), [sv(8)](https://github.com/madscientist42/runit/wiki/sv), [runsv(8)](https://github.com/madscientist42/runit/wiki/runsv), [chpst(8)](https://github.com/madscientist42/runit/wiki/chpst), [utmpset(8)](https://github.com/madscientist42/runit/wiki/utmpset), [svlogd(8)](https://github.com/madscientist42/runit/wiki/svlogd)
 
 ## Authors
 
-Gerrit Pape <pape@smarden.org>
+Gerrit Pape <pape@smarden.org>  
 Frank Earl <linusti@gmail.com>

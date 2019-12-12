@@ -7,7 +7,7 @@ In any case, you first need to copy the stage 2 script to /sbin/runsvdir-start, 
 > \# install -m0750 /package/admin/runit/etc/2 /sbin/runsvdir-start  
 > \# mkdir -p /service  
 
-# Using with sysvinit and inittab
+## Using with sysvinit and inittab
 
 If your system uses a sysvinit alike init scheme with a /etc/inittab file, do:
 

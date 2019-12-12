@@ -4,8 +4,8 @@ Normally this is done by either adding an entry for /sbin/runsvdir-start to /etc
 
 In any case, you first need to copy the stage 2 script to /sbin/runsvdir-start, and create the services directory /service/:
 
-> \# install -m0750 /package/admin/runit/etc/2 /sbin/runsvdir-start
-> \# mkdir -p /service
+> \# install -m0750 /package/admin/runit/etc/2 /sbin/runsvdir-start  
+> \# mkdir -p /service  
 
 # Using with sysvinit and inittab
 

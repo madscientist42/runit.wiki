@@ -1,6 +1,6 @@
 ## Name
 
-runit-init
+runit-init - A PID 1 _**capable**_ kickstart wrapper and /sbin/init replacement
 
 ## Synopsis
 
@@ -26,3 +26,8 @@ runit-init returns 111 on error, 0 in all other cases.
 
 ## See Also
 [runit(8)](https://github.com/madscientist42/runit/wiki/runit), [runsvdir(8)](https://github.com/madscientist42/runit/wiki/runsvdir), [runsvchdir(8)](https://github.com/madscientist42/runit/wiki/runsvdir), [sv(8)](https://github.com/madscientist42/runit/wiki/sv), [runsv(8)](https://github.com/madscientist42/runit/wiki/runsv), [chpst(8)](https://github.com/madscientist42/runit/wiki/chpst), [utmpset(8)](https://github.com/madscientist42/runit/wiki/utmpset), [svlogd(8)](https://github.com/madscientist42/runit/wiki/svlogd)
+
+## Authors
+
+Gerrit Pape <pape@smarden.org>  
+Frank Earl <linusti@gmail.com>

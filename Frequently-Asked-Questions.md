@@ -1,3 +1,21 @@
+  * [What is this runit "init scheme" about? Why is it that different from sysvinit and other init schemes?](#what-is-this-runit--init-scheme--about--why-is-it-that-different-from-sysvinit-and-other-init-schemes-)
+  * [I have a question, runit is doing something wrong, or I'm doing something wrong, what should I do?](#i-have-a-question--runit-is-doing-something-wrong--or-i-m-doing-something-wrong--what-should-i-do-)
+  * [I would like to distribute runit, in source and binary form. Am I allowed to do so?](#i-would-like-to-distribute-runit--in-source-and-binary-form-am-i-allowed-to-do-so-)
+  * [How do I run a service under runit service supervision?](#how-do-i-run-a-service-under-runit-service-supervision-)
+  * [How do I create a new service directory for the use with runit?](#how-do-i-create-a-new-service-directory-for-the-use-with-runit-)
+  * [How do I create a service directory with an appendant log service for the use with runit?](#how-do-i-create-a-service-directory-with-an-appendant-log-service-for-the-use-with-runit-)
+  * [How do I tell runit about a new service?](#how-do-i-tell-runit-about-a-new-service-)
+  * [How do I start, stop, or restart a service?](#how-do-i-start--stop--or-restart-a-service-)
+  * [How can I send signals to a service daemon?](#how-can-i-send-signals-to-a-service-daemon-)
+- [How can I query the status of a service](#how-can-i-query-the-status-of-a-service)
+  * [How do I remove a service?](#how-do-i-remove-a-service-)
+  * [How do I make a service depend on another service](#how-do-i-make-a-service-depend-on-another-service)
+  * [What about runlevels?](#what-about-runlevels-)
+  * [What about LSB init scripts compliance](#what-about-lsb-init-scripts-compliance)
+  * [Is it possible to allow a user other than root to control a service?](#is-it-possible-to-allow-a-user-other-than-root-to-control-a-service-)
+  * [Does runit support user-specific services?](#does-runit-support-user-specific-services-)
+  * [Does runit work on a read-only filesystem?](#does-runit-work-on-a-read-only-filesystem-)
+
 ## What is this runit "init scheme" about? Why is it that different from sysvinit and other init schemes?
 
 Answer: Please read the introduction in the sources or refer to the home page on the wiki to find this out.

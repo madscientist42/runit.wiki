@@ -109,5 +109,5 @@ If sv is called with a base name other than sv: it exits 1 on timeout or trouble
 
 ## Authors
 
-Gerrit Pape <pape@smarden.org>
+Gerrit Pape <pape@smarden.org>  
 Frank Earl <linusti@gmail.com>

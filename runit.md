@@ -1,3 +1,11 @@
+## Name
+
+runit
+
+## Synopsis
+
+runit
+
 ## Description
 
 runit **_must_** be ran as Unix PID 1. It performs the system’s booting, running, and shutdown in three stages:

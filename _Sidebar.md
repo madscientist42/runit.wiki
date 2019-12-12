@@ -21,6 +21,8 @@ Setting up runit:
 
 Using runit commands:
 
+[runit](https://github.com/madscientist42/runit/wiki/runit)  
+[runit-init](https://github.com/madscientist42/runit/wiki/runit-init)  
 [sv](https://github.com/madscientist42/runit/wiki/sv)  
 [runsvdir](https://github.com/madscientist42/runit/wiki/runsvdir)  
 [runsvchdir](https://github.com/madscientist42/runit/wiki/runsvchdir)  

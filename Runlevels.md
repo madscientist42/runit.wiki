@@ -41,7 +41,7 @@ To switch back to the default runlevel, do:
 
 > \# runsvchdir default
 
-See the [runsvdir](https://github.com/madscientist42/runit/wiki/runsvdir) program for a description of what happens when runsvdir sees the directory changed. Note: **_There is no guarantee that all services from the previous runlevel will have stopped at the time you're dropped into the new runlevel_**, the runsv processes will have sent the service daemons a SIGTERM and will wait for them to terminate. Typically, they will have all stopped but there may be stragglers due to ill-behaving services.  You can check the status of the previous runlevel through /etc/runit/runsvdir/previous/.  A kill or force-exit can be issued via the (sv)[https://github.com/madscientist42/runit/wiki/sv] command if needed to any services that didn't honor the shutdown for change.
+See the [runsvdir](https://github.com/madscientist42/runit/wiki/runsvdir) program for a description of what happens when runsvdir sees the directory changed. Note: **_There is no guarantee that all services from the previous runlevel will have stopped at the time you're dropped into the new runlevel_**, the runsv processes will have sent the service daemons a SIGTERM and will wait for them to terminate. Typically, they will have all stopped but there may be stragglers due to ill-behaving services.  You can check the status of the previous runlevel through /etc/runit/runsvdir/previous/.  A kill or force-exit can be issued via the [sv](https://github.com/madscientist42/runit/wiki/sv) command if needed to any services that didn't honor the shutdown for change.
 
 ## Creating new runlevels
 

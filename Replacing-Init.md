@@ -1,6 +1,4 @@
-# Replacing sysvinit (GNU/Linux)
-
-Follow these steps to migrate from sysvinit to runit on Debian GNU/Linux (woody). The /sbin/init binary is not replaced until step 6, runit is the default Unix process no 1 after step 7.
+Follow these steps to migrate from sysvinit to runit on Debian GNU/Linux (woody). The /sbin/init binary is not replaced until step 6, runit is the default Unix process number 1 (PID 1) after step 7.  The steps are similar for providing runit as the initial core init provider on a Linux or *BSD system whether you're talking replacing sysvinit or another init system with runit.
 
 If you have installed the precompiled Debian package, start at step 3.
 
@@ -28,14 +26,17 @@ The runit programs must reside on the root partition, copy them to /sbin:
 
 >  \# cp -p /package/admin/runit/command/runit* /sbin/
 
-
 ## Step 3: The getties
 
-At least one getty must run in stage 2 so that you are able to login. Choose a free tty, say tty5, where sysvinit is not running any getty (edit /etc/inittab and kill -HUP 1 if needed), and tell runsvdir about the getty-5 service:
- # mkdir -p /service
- # ln -s /etc/sv/getty-5 /service/
+At least _**one**_ getty must run in stage 2 so that you are able to login. Choose a free tty, say tty5, where sysvinit is not running any getty (edit /etc/inittab and kill -HUP 1 if needed), and tell runsvdir about the getty-5 service:
+
+>  \# mkdir -p /service
+>  \# ln -s /etc/sv/getty-5 /service/
+
 Start runit's stage 2 for testing:
- # /etc/runit/2 &
+
+>  \# /etc/runit/2 &
+
 And check that the getty is running.
 Step 4: Reboot into runit for testing
 Boot your system with runit for the first time. This does not change the default boot behavior of your system, lilo will be told to use runit just once:

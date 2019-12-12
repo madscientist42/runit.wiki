@@ -1,4 +1,4 @@
-# Replacing init on Linux
+# Replacing Linux sysvinit 
 
 Follow these steps to migrate from sysvinit to runit on Debian GNU/Linux (woody). The /sbin/init binary is not replaced until step 6, runit is the default Unix process number 1 (PID 1) after step 7.  The steps are similar for providing runit as the initial core init provider on a Linux or *BSD system whether you're talking replacing sysvinit or another init system with runit.
 
@@ -88,7 +88,9 @@ The last step is to do the final reboot to boot the system with the new default 
 > \# init 6  
 (Or "runit-init 6" if you had to use runit for /sbin/init...)
 
-# Replacing init (*BSD)
+
+
+# Replacing *BSD init
 
 Follow these steps to migrate from init to runit on OpenBSD 2.9 or FreeBSD 4.4. The /sbin/init binary is not replaced until step 4.
 
@@ -105,30 +107,48 @@ OpenBSD 2.9:
 FreeBSD 4.4:
 
 > \# cp -p /package/admin/runit/etc/freebsd/[123] /etc/runit/
+
 Remove the svscanboot startup from /etc/rc.local by deleting the line csh -cf '/command/svscanboot &' (this normally is the last one); runit will start runsvdir in stage 2 after running rc.local in stage 1.
- # vi /etc/rc.local
-Step 2: The runit programs
+
+> \# vi /etc/rc.local
+
+## Step 2: The runit programs
+
 The runit programs must reside on the root partition, install them into /sbin:
- # install -m0500 /package/admin/runit/command/runit* /sbin/
-Step 3: The getties
-At least one getty must run in stage 2 so that you are able to login. To have it run on the virtual console no 5, create the getty-5 service directory:
- # mkdir -p /etc/sv/getty-5
+
+> \# install -m0500 /package/admin/runit/command/runit* /sbin/
+
+## Step 3: The getties
+
+At least _**one**_ getty must run in stage 2 so that you are able to login. To have it run on the virtual console no 5, create the getty-5 service directory:
+
+> \# mkdir -p /etc/sv/getty-5
 
 OpenBSD 2.9:
- # cp -p /package/admin/runit/etc/openbsd/getty-ttyC4/run /etc/sv/getty-5/
- # cp -p /package/admin/runit/etc/openbsd/getty-ttyC4/finish /etc/sv/getty-5/
+
+> \# cp -p /package/admin/runit/etc/openbsd/getty-ttyC4/run /etc/sv/getty-5/  
+> \# cp -p /package/admin/runit/etc/openbsd/getty-ttyC4/finish /etc/sv/getty-5/  
 
 FreeBSD 4.4:
- # cp -p /package/admin/runit/etc/freebsd/getty-ttyv4/run /etc/sv/getty-5/
- # cp -p /package/admin/runit/etc/freebsd/getty-ttyv4/finish /etc/sv/getty-5/
+
+> \# cp -p /package/admin/runit/etc/freebsd/getty-ttyv4/run /etc/sv/getty-5/  
+> \# cp -p /package/admin/runit/etc/freebsd/getty-ttyv4/finish /etc/sv/getty-5/  
+
 and tell runsvdir about the getty-5 service:
- # mkdir -p /service
- # ln -s /etc/sv/getty-5 /service/
+
+> \# mkdir -p /service  
+> \# ln -s /etc/sv/getty-5 /service/  
+
 Start runit's stage 2 for testing:
- # /etc/runit/2 &
+
+> \# /etc/runit/2 &  
+
 And check that the getty is running.
-Step 4: Replace the /sbin/init binary
+
+## Step 4: Replace the /sbin/init binary
+
 Before replacing the init binary, make sure that you are able to boot your system alternatively, e.g. with a boot floppy, to restore the former /sbin/init if anything goes wrong.
+
 Make a backup copy of the current /sbin/init program and replace it with /sbin/runit-init:
 
  # cp -p /sbin/init /sbin/init.bsd

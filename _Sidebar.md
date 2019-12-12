@@ -1,1 +1,1 @@
-`Replacing Init`
+[Replacing Init](https://github.com/madscientist42/runit/wiki/Replacing-Init)

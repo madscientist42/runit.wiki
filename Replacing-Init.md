@@ -1,3 +1,5 @@
+# Replacing init on Linux
+
 Follow these steps to migrate from sysvinit to runit on Debian GNU/Linux (woody). The /sbin/init binary is not replaced until step 6, runit is the default Unix process number 1 (PID 1) after step 7.  The steps are similar for providing runit as the initial core init provider on a Linux or *BSD system whether you're talking replacing sysvinit or another init system with runit.
 
 If you have installed the precompiled Debian package, start at step 3.
@@ -53,8 +55,7 @@ switch to tty5 when stage 2 is reached, a getty should run there, you are able t
 
 If you are not using lilo as boot loader, refer to the documentation of your boot loader on how to pass init=/sbin/runit-init to the kernel as this is how you temporarily change the system to booting with runit as PID 1 (..or permanently, if you change the kernel command line in your bootloader or build configuration system for your distribution...)
 
-
-Step 5: Service migration
+## Step 5: Service migration
 
 The goal is to migrate all services from sysvinit scheme to the runit service supervision design; take a look at these run scripts for popular services. The migration can be done smoothly. For those services that are not migrated to use run scripts yet, add the corresponding init-script startup to /etc/runit/1, e.g.:
 
@@ -71,29 +72,39 @@ To migrate a service, create a service directory, disable the service if it is r
 
 Repeat step 4 and 5, using /sbin/runit-init 6 to reboot the system, until you are satisfied with your services startup. If anything goes wrong, reboot the system into the default sysvinit /sbin/init and repair the runit stages, then start again at step 4.
 
-Step 6: Replace /sbin/init
+## Step 6: Replace /sbin/init
+
 Now it is time to replace the sysvinit /sbin/init binary:
 
 >  \# mv /sbin/init /sbin/init.sysv  
 >  \# ln -s runit-init /sbin/init   
 
+Conversely, some embedded configurations and systems derived from them **_may_** not work fully in this configuration and correctly start up with runit-init in the /sbin/init role.  This is because of some of the kernel configuration and is not a problem.  If it fails to fully and cleanly boot on the next step, supply the temporary boot init option, using the init.sysv value instead of runit-init and then remove the /sbin/init symlink and supply runit itself as the candidate for symlink and it will work correctly.
+
 ## Step 7: Final reboot
 
 The last step is to do the final reboot to boot the system with the new default Unix process no 1 runit.
- # init 6
-To report success:
- # ( uname -a ; cat /etc/runit/[123] ) |mail pape-runit-2.1.2@smarden.org
-Replacing init (*BSD)
+
+> \# init 6  
+(Or "runit-init 6" if you had to use runit for /sbin/init...)
+
+# Replacing init (*BSD)
+
 Follow these steps to migrate from init to runit on OpenBSD 2.9 or FreeBSD 4.4. The /sbin/init binary is not replaced until step 4.
-Step 1: The three stages
+
+## Step 1: The three stages
+
 runit looks for the three stages implementing the system's booting, running and shutdown in /etc/runit/1, /etc/runit/2 and /etc/runit/3 respectively. Create the scripts now:
- # mkdir -p /etc/runit
+
+> \# mkdir -p /etc/runit
 
 OpenBSD 2.9:
- # cp -p /package/admin/runit/etc/openbsd/[123] /etc/runit/
+
+> \# cp -p /package/admin/runit/etc/openbsd/[123] /etc/runit/
 
 FreeBSD 4.4:
- # cp -p /package/admin/runit/etc/freebsd/[123] /etc/runit/
+
+> \# cp -p /package/admin/runit/etc/freebsd/[123] /etc/runit/
 Remove the svscanboot startup from /etc/rc.local by deleting the line csh -cf '/command/svscanboot &' (this normally is the last one); runit will start runsvdir in stage 2 after running rc.local in stage 1.
  # vi /etc/rc.local
 Step 2: The runit programs
@@ -127,10 +138,8 @@ Boot your system with runit for the first time:
 Watch the console output while runit boots up the system. Switch to the virtual console 5 (CTRL-ALT-F5) when stage 2 is reached, a getty should run there, you are able to login.
 Use init 6 to reboot and init 0 to halt a system that runs runit. This will cause runit to enter stage 3 which runs /sbin/reboot or /sbin/halt as last command.
 
-To report success:
+## Step 5: Service migration
 
- # ( uname -a ; cat /etc/runit/[123] ) |mail pape-runit-2.1.2@smarden.org
-Step 5: Service migration
 The goal is to migrate all services from /etc/rc.* scheme to the runit service supervision design; take a look at these run scripts for popular services. The migration can be done smoothly. By default runit runs the /etc/rc scripts in stage 1 as a one time task, so the services are started automatically:
  #!/bin/sh
  # system one time tasks

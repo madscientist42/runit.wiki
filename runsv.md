@@ -68,7 +68,10 @@ Kill. If the service is running, send it a KILL signal.
 x  
 Exit. If the service is running, send it a TERM signal, and then a CONT signal. Do not restart the service. If the service is down, and no log service exists, runsv exits. If the service is down and a log service exists, runsv closes the standard input of the log service, and waits for it to terminate. If the log service is down, runsv exits. This command is ignored if it is given to service/log/supervise/control.
 
-Example: to send a TERM signal to the socklog-unix service, either do # sv term /service/socklog-unix
+Example: to send a TERM signal to the socklog-unix service, either do: 
+
+> \# sv term /service/socklog-unix
+
 or
 
 > \# printf t >/service/socklog-unix/supervise/control

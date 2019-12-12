@@ -37,7 +37,7 @@ Answer: First create the service directory for the service. Then create a subdir
 >  exec chpst -ulog svlogd -tt ./main  
 >  $   
 
-# How do I tell runit about a new service?
+## How do I tell runit about a new service?
 
 I created a service directory for a service that should run under runit service supervision. How do I tell runit about the new service directory, so that it picks up and runs the service by default?
 
@@ -96,13 +96,13 @@ Answer: Make sure in the ./run script of the dependant service that the service 
 
 Check the documentation for more details.  There's a lot of sophistication possible with this.
 
-# What about runlevels?
+## What about runlevels?
 
 Other init schemes support runlevels, what about runit?
 
 Answer: runit supports runlevels, even more flexible than traditional init schemes. See the documentation for more details.
 
-# What about LSB init scripts compliance
+## What about LSB init scripts compliance
 
 I know about the sv program to control a service, but have applications that rely on the /etc/init.d/ scripts interface as defined through LSB. Do I need to change the application to work with runit?
 

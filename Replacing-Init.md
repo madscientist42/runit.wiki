@@ -30,42 +30,55 @@ The runit programs must reside on the root partition, copy them to /sbin:
 
 At least _**one**_ getty must run in stage 2 so that you are able to login. Choose a free tty, say tty5, where sysvinit is not running any getty (edit /etc/inittab and kill -HUP 1 if needed), and tell runsvdir about the getty-5 service:
 
->  \# mkdir -p /service
->  \# ln -s /etc/sv/getty-5 /service/
+>  \# mkdir -p /service  
+>  \# ln -s /etc/sv/getty-5 /service/  
 
 Start runit's stage 2 for testing:
 
->  \# /etc/runit/2 &
+>  \# /etc/runit/2 &   
 
 And check that the getty is running.
-Step 4: Reboot into runit for testing
+
+## Step 4: Reboot into runit for testing
+
 Boot your system with runit for the first time. This does not change the default boot behavior of your system, lilo will be told to use runit just once:
+
 reboot the system
 enter the following on the lilo prompt:
-init=/sbin/runit-init
+
+> init=/sbin/runit-init
+
 watch the console output while runit boots up the system
 switch to tty5 when stage 2 is reached, a getty should run there, you are able to login.
-If you are not using lilo as boot loader, refer to the documentation of your boot loader on how to pass init=/sbin/runit-init to the kernel.
+
+If you are not using lilo as boot loader, refer to the documentation of your boot loader on how to pass init=/sbin/runit-init to the kernel as this is how you temporarily change the system to booting with runit as PID 1 (..or permanently, if you change the kernel command line in your bootloader or build configuration system for your distribution...)
+
+
 Step 5: Service migration
+
 The goal is to migrate all services from sysvinit scheme to the runit service supervision design; take a look at these run scripts for popular services. The migration can be done smoothly. For those services that are not migrated to use run scripts yet, add the corresponding init-script startup to /etc/runit/1, e.g.:
- #!/bin/sh
- # one time tasks
 
- /etc/init.d/kerneld start
- /etc/init.d/rmnologin
+>  \#!/bin/sh
+>  \# one time tasks 
+>  /etc/init.d/kerneld start
+>  /etc/init.d/rmnologin
+>  touch /etc/runit/stopit
+>  chmod 0 /etc/runit/stopit
 
- touch /etc/runit/stopit
- chmod 0 /etc/runit/stopit
 It is possible to just add /etc/init.d/rc 2 for having all services from the former runlevel 2 started as one time tasks, but keep the goal above in mind, supervising services has great advantages.
+
 To migrate a service, create a service directory, disable the service if it is running, disable the service in /etc/rc.conf or remove the service startup from the /etc/rc.* scripts and tell runsvdir about the new service.
 
 Repeat step 4 and 5, using /sbin/runit-init 6 to reboot the system, until you are satisfied with your services startup. If anything goes wrong, reboot the system into the default sysvinit /sbin/init and repair the runit stages, then start again at step 4.
 
 Step 6: Replace /sbin/init
 Now it is time to replace the sysvinit /sbin/init binary:
- # mv /sbin/init /sbin/init.sysv
- # ln -s runit-init /sbin/init
-Step 7: Final reboot
+
+>  \# mv /sbin/init /sbin/init.sysv  
+>  \# ln -s runit-init /sbin/init   
+
+## Step 7: Final reboot
+
 The last step is to do the final reboot to boot the system with the new default Unix process no 1 runit.
  # init 6
 To report success:

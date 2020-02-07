@@ -38,7 +38,7 @@ A processor is run in the background. If svlogd sees a previously started proces
 
 ## Config
 
-On startup, and after receiving a HUP signal, svlogd checks for each log directory log if the configuration file log/config exists, and if so, reads the file line by line and adjusts configuration for log as follows:
+On startup, and after receiving a HUP signal, svlogd checks for each log directory "logdir" if the configuration file logdir/config exists, and if so, reads the file line by line and adjusts configuration for log as follows:
 If the line is empty, or starts with a ‘‘#’’, it is ignored. A line of the form:
 
 ssize  

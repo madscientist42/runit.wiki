@@ -126,7 +126,7 @@ verbose. Print verbose messages to standard error.
 
 ## Signals
 
-If svlogd is sent a HUP signal, it closes and reopens all logs, and updates their configuration according to log/config. 
+If svlogd is sent a HUP signal, it closes and reopens all logs, and updates their configuration according to logdir/config. 
 
 If svlogd has trouble opening a log directory, it prints a warning, and discards this log directory. If svlogd is unable to open all log directories given at the command line, it exits with an error.
 

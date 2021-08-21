@@ -14,7 +14,7 @@ The program runit is intended to run as POSIX/SysV _**process number 1**_; it is
 
 runit performs the system's booting, running and shutting down in three stages:
 
-* Stage 1: runit starts /etc/runit/1 and waits for it to terminate. The system's one time initialization tasks are done here. /etc/runit/1 has full control over /dev/console to be able to start an emergency shell in case the one time initialization tasks fail.
+* Stage 1: runit starts /etc/runit/1 and waits for it to _**terminate**_ (This means if you have an unhandled error in your Stage 1 scripting, it will not complete it properly, bailing out to Stage 2 at the moment of the error.). The system's one time initialization tasks are done here- and generally, they're sequential, in-order. /etc/runit/1 has full control over /dev/console to be able to start an emergency shell in case the one time initialization tasks fail.
 
 * Stage 2: runit starts /etc/runit/2 which should not return until the system is going to halt or reboot; if it crashes, it will be restarted. Normally, /etc/runit/2 runs runsvdir. In Stage 2 runit optionally handles the INT signal (ctrl-alt-del keyboard request on Linux/i386).
 

@@ -75,7 +75,7 @@ if the service is running, send it the term and cont commands, and wait up to 7 
 ### Additional Commands
 
 check  
-Check for the service to be in the state that’s been requested. Wait up to 7 seconds for the service to reach the requested state, then report the status or timeout. If the requested state of the service is up (_Distinction here...  If the service is in the down state the check script won't be checked._), and the script ./check exists in the service directory, sv runs this script to check whether the service is up and running; it’s considered to be up if ./check exits with 0.
+Check for the service to be in the state that’s been requested. Wait up to 7 seconds for the service to reach the requested state, then report the status or timeout. If the requested state of the service is up (_Distinction here...  If the service is in the down state the check script won't be checked._), and the script ./check exists in the service directory, sv runs this script to check whether the service is up and running; it’s considered to be up if ./check exits with 0.  If there is no check file in the service directory's config files, it is presumed that if the service is in an executing state at the time of the check call that the service is, "up".
 
 ## Options
 
